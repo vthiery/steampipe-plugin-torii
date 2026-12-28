@@ -5,11 +5,17 @@ on:
     tags:
       - 'v*'
 
+permissions:
+  contents: read
+
 jobs:
   build:
     name: Build and publish
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write # push the plugin OCI image to ghcr.io
     steps:
-      - uses: francois2metz/steampipe-plugin-build-push-action@v0
+      - uses: francois2metz/steampipe-plugin-build-push-action@9074e93ba93e04db2b34ba103e426d9635efcc41 # v0
         env:
           GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
