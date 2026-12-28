@@ -1,0 +1,25 @@
+name: Dependabot auto-merge
+
+# Turns on GitHub auto-merge for Dependabot PRs. The merge itself only happens
+# once the checks required by the "main" ruleset (Lint, Test, zizmor) pass.
+on:
+  pull_request:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  auto-merge:
+    name: Enable auto-merge
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # merge the PR
+      pull-requests: write # enable auto-merge on the PR
+
+    steps:
+      - name: Enable auto-merge (squash)
+        run: gh pr merge --auto --squash "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ github.token }}
